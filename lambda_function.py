@@ -1,16 +1,16 @@
 import json
 import random
 
-CLOUD_FACTS = [
-    "Amazon S3 diluncurkan pada Maret 2006.",
-    "Setiap Region AWS punya minimal tiga Availability Zone.",
-    "Satu eksekusi fungsi Lambda standar maksimal 15 menit.",
-]
+import boto3
+
+table = boto3.resource("dynamodb").Table("CloudFacts")
+TOTAL_FACTS = 5
 
 def lambda_handler(event, context):
-    fact = random.choice(CLOUD_FACTS)
+    fact_id = f"{random.randint(1, TOTAL_FACTS):02d}"
+    item = table.get_item(Key={"FactID": fact_id})["Item"]
     return {
         "statusCode": 200,
         "headers": {"Content-Type": "application/json"},
-        "body": json.dumps({"fact": fact}),
+        "body": json.dumps({"fact": item["Fact"]}),
     }

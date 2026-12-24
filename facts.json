@@ -1,0 +1,9 @@
+{
+  "CloudFacts": [
+    {"PutRequest": {"Item": {"FactID": {"S": "01"}, "Fact": {"S": "Amazon S3 diluncurkan pada Maret 2006."}}}},
+    {"PutRequest": {"Item": {"FactID": {"S": "02"}, "Fact": {"S": "Setiap Region AWS punya minimal tiga Availability Zone."}}}},
+    {"PutRequest": {"Item": {"FactID": {"S": "03"}, "Fact": {"S": "Satu eksekusi fungsi Lambda standar maksimal 15 menit."}}}},
+    {"PutRequest": {"Item": {"FactID": {"S": "04"}, "Fact": {"S": "Amazon DynamoDB diluncurkan pada Januari 2012."}}}},
+    {"PutRequest": {"Item": {"FactID": {"S": "05"}, "Fact": {"S": "Satu item di DynamoDB maksimal berukuran 400 KB."}}}}
+  ]
+}
