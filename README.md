@@ -1,3 +1,7 @@
+# AWS Cloud Fun Facts
+
+Aplikasi serverless di AWS yang menampilkan fakta cloud acak. (Dalam pengerjaan)
+
 ## Keamanan: izin minimum
 
 Awalnya Lambda ditolak saat membaca tabel karena role-nya belum punya izin.
