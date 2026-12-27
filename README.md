@@ -53,6 +53,15 @@ I configured CORS on API Gateway to allow only the `https://nizar4code.github.io
 
 ![Fact shown after CORS was configured](docs/05-cors-allowed.png)
 
+## Cost control
+
+The app is fully serverless, so it costs nothing while idle; charges only come from actual requests. To keep it that way:
+
+- **API throttling:** the `$default` stage allows at most 2 requests per second (burst 5). Extra requests get `429 Too Many Requests` before they reach Lambda or DynamoDB.
+- **On-demand DynamoDB:** the table is billed per request, with no capacity reserved around the clock.
+- **Log retention:** Lambda logs in CloudWatch are kept for 1 week instead of forever.
+- **Budget alert:** an AWS Budgets zero-spend budget emails me as soon as any cost appears.
+
 ## How to deploy
 
 1. **DynamoDB:** create a `CloudFacts` table with partition key `FactID` (String), then load the data:
@@ -69,12 +78,3 @@ I configured CORS on API Gateway to allow only the `https://nizar4code.github.io
 - Move hosting to AWS Amplify (the [amplify.yml](amplify.yml) configuration is ready) once AWS account verification is complete.
 - Write the infrastructure as code (CloudFormation or Terraform) so the whole stack can be recreated with one command.
 - Replace the hard-coded fact count (`TOTAL_FACTS = 5`) so new facts added to the table show up automatically.
-
-## Cost control
-
-The app is fully serverless, so it costs nothing while idle; charges only come from actual requests. To keep it that way:
-
-- **API throttling:** the `$default` stage allows at most 2 requests per second (burst 5). Extra requests get `429 Too Many Requests` before they reach Lambda or DynamoDB.
-- **On-demand DynamoDB:** the table is billed per request, with no capacity reserved around the clock.
-- **Log retention:** Lambda logs in CloudWatch are kept for 1 week instead of forever.
-- **Budget alert:** an AWS Budgets zero-spend budget emails me as soon as any cost appears.

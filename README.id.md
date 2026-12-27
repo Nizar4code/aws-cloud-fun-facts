@@ -53,6 +53,15 @@ Saya mengatur CORS di API Gateway agar hanya mengizinkan origin `https://nizar4c
 
 ![Fakta berhasil tampil setelah CORS diatur](docs/05-cors-allowed.png)
 
+## Pengendalian biaya
+
+Aplikasi ini sepenuhnya serverless, jadi tidak ada biaya saat tidak dipakai; biaya hanya muncul dari request yang benar-benar terjadi. Supaya tetap begitu:
+
+- **Throttling API:** stage `$default` hanya menerima maksimal 2 request per detik (burst 5). Request di atas batas ditolak dengan `429 Too Many Requests` sebelum sampai ke Lambda atau DynamoDB.
+- **DynamoDB on-demand:** tabel ditagih per request, tanpa kapasitas yang dipesan sepanjang waktu.
+- **Masa simpan log:** log Lambda di CloudWatch disimpan 1 minggu, bukan selamanya.
+- **Notifikasi budget:** zero-spend budget di AWS Budgets mengirim email begitu ada biaya sekecil apa pun.
+
 ## Cara deploy
 
 1. **DynamoDB:** buat tabel `CloudFacts` dengan partition key `FactID` (String), lalu isi datanya:
@@ -69,12 +78,3 @@ Saya mengatur CORS di API Gateway agar hanya mengizinkan origin `https://nizar4c
 - Memindahkan hosting ke AWS Amplify (konfigurasi [amplify.yml](amplify.yml) sudah disiapkan) setelah verifikasi akun AWS selesai.
 - Menulis infrastruktur sebagai kode (CloudFormation atau Terraform) agar seluruh stack bisa dibuat ulang dengan satu perintah.
 - Mengganti jumlah fakta yang masih ditulis langsung di kode (`TOTAL_FACTS = 5`) agar fakta baru di tabel otomatis ikut tampil.
-
-## Pengendalian biaya
-
-Aplikasi ini sepenuhnya serverless, jadi tidak ada biaya saat tidak dipakai; biaya hanya muncul dari request yang benar-benar terjadi. Supaya tetap begitu:
-
-- **Throttling API:** stage `$default` hanya menerima maksimal 2 request per detik (burst 5). Request di atas batas ditolak dengan `429 Too Many Requests` sebelum sampai ke Lambda atau DynamoDB.
-- **DynamoDB on-demand:** tabel ditagih per request, tanpa kapasitas yang dipesan sepanjang waktu.
-- **Masa simpan log:** log Lambda di CloudWatch disimpan 1 minggu, bukan selamanya.
-- **Notifikasi budget:** zero-spend budget di AWS Budgets mengirim email begitu ada biaya sekecil apa pun.
